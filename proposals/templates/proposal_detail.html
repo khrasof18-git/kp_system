@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>
+        {{ proposal.proposal_number }}
+    </title>
+
+    <style>
+
+        body {
+
+            font-family: Arial, sans-serif;
+
+            padding: 40px;
+
+            background: #f5f5f5;
+        }
+
+        .container {
+
+            background: white;
+
+            padding: 30px;
+
+            border-radius: 10px;
+
+            box-shadow:
+                0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+
+            margin-bottom: 20px;
+        }
+
+        table {
+
+            width: 100%;
+
+            border-collapse: collapse;
+
+            margin-top: 20px;
+
+            margin-bottom: 30px;
+        }
+
+        table, th, td {
+
+            border: 1px solid #ccc;
+        }
+
+        th, td {
+
+            padding: 12px;
+
+            text-align: left;
+        }
+
+        .buttons a {
+
+            display: inline-block;
+
+            margin-right: 10px;
+
+            margin-top: 20px;
+
+            padding: 10px 15px;
+
+            background: #2d6cdf;
+
+            color: white;
+
+            text-decoration: none;
+
+            border-radius: 5px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>
+        {{ proposal.proposal_number }}
+    </h1>
+
+    <p>
+        <strong>Название:</strong>
+        {{ proposal.title }}
+    </p>
+
+    <p>
+        <strong>Клиент:</strong>
+        {{ proposal.client_name }}
+    </p>
+
+    <p>
+        <strong>Сумма:</strong>
+        {{ proposal.calculate_total }} ₽
+    </p>
+
+    <p>
+        <strong>НДС:</strong>
+        {{ proposal.calculate_vat }} ₽
+    </p>
+
+    <p>
+        <strong>Итого:</strong>
+        {{ proposal.calculate_total_with_vat }} ₽
+    </p>
+
+    <h2>
+        Оборудование
+    </h2>
+
+    <table>
+
+        <tr>
+
+            <th>Название</th>
+            <th>Количество</th>
+            <th>Цена</th>
+
+        </tr>
+
+        {% for line in proposal.lines.all %}
+            {% for node in line.nodes.all %}
+                {% for equipment in node.equipments.all %}
+
+                    <tr>
+
+                        <td>
+                            {{ equipment.name }}
+                        </td>
+
+                        <td>
+                            {{ equipment.quantity }}
+                        </td>
+
+                        <td>
+                            {{ equipment.price }} ₽
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+            {% endfor %}
+        {% endfor %}
+
+    </table>
+
+    <h2>
+        Услуги
+    </h2>
+
+    <table>
+
+        <tr>
+
+            <th>Название</th>
+            <th>Количество</th>
+            <th>Цена</th>
+
+        </tr>
+
+        {% for service in proposal.services.all %}
+
+            <tr>
+
+                <td>
+                    {{ service.name }}
+                </td>
+
+                <td>
+                    {{ service.quantity }}
+                </td>
+
+                <td>
+                    {{ service.price }} ₽
+                </td>
+
+            </tr>
+
+        {% endfor %}
+
+    </table>
+
+    <div class="buttons">
+
+        <a href="/proposal/{{ proposal.id }}/pdf/">
+            PDF
+        </a>
+
+        <a href="/proposal/{{ proposal.id }}/docx/">
+            DOCX
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>
